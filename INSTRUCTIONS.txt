@@ -1,0 +1,29 @@
+Shows how to test and deploy.
+
+Local Testing (Ubload_to_github):
+1) npm run build
+2) npm run serve-ubload
+3) Open http://localhost:8081 in your browser
+
+Notes:
+- `Ubload_to_github` contains the ready files to upload to GitHub Pages. You can commit this folder directly to a repo's gh-pages branch or serve it as static files.
+- `deploy_to_ghpages.ps1` helps push `Ubload_to_github` contents to a gh-pages branch (PowerShell script).
+-- To quickly sync the latest build to `Ubload_to_github` from the project root, run `.\\sync_to_ubload.ps1` (PowerShell) or `sync_to_ubload.bat` (Windows CMD). The script runs `npm run build` and copies `dist` and helper files to `Ubload_to_github`.
+
+Committing `Ubload_to_github` to GitHub (example):
+1) cd Ubload_to_github
+2) If this is a brand new repo or you want to push this folder only, initialize (if needed):
+	git init
+3) Stage and commit everything:
+	git add .
+	git commit -m "Update site build"
+4) Add remote (if not already set):
+	git remote add origin https://github.com/<your-username>/<your-repo>.git
+5) Push to `gh-pages` branch:
+	git push -u origin gh-pages --force
+
+Tips:
+- For multiple updates, re-run `sync_to_ubload.ps1` then commit and push the `Ubload_to_github` folder.
+- The `sync_to_ubload.ps1` script will also copy helper files (e.g., `play_game.bat`, `start_local_server.bat`, `deploy_to_ghpages.ps1`, `README.md`, and `INSTRUCTIONS.txt`) into `Ubload_to_github` to ensure the folder is self-contained for publishing.
+
+If you want me to automatically commit + push `Ubload_to_github` to your remote repo (and/or create the repo for you), provide your GitHub repo URL or remote settings and I'll script the process.
